@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  mg-bot:
+    build: .
+    container_name: mg-bot
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      API_ID: ${API_ID}
+      API_HASH: ${API_HASH}
+      AUTH_USERS: ${AUTH_USERS:-8938138545}
+      GROUPS: ${GROUPS:--1002075880942}
+      LOG_CH: ${LOG_CH:--1002059340064}
+    volumes:
+      - ./sessions:/app/sessions
+      - ./downloads:/app/downloads
+      - ./logs:/app/logs
+    networks:
+      - mg-network
+
+networks:
+  mg-network:
+    driver: bridge
